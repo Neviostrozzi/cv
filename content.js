@@ -23,15 +23,15 @@ export const ROOMS = [
     hot: { at: [-3.95, 0.2, -5.75], say: 'Anstoß', act: 'ball' } },
   { id: 'buero', name: 'Büro', perch: [5.14, 0.885, -7.92], yaw: -2.0, side: 1,
     title: 'Abschluss in der Tasche, Blick nach vorn', where: 'Mittlere Reife, Christoph-Probst-Realschule Neu-Ulm', when: 'Juli 2026',
-    text: 'Seit dem Abschluss arbeite ich in Teilzeit bei FaceOff und suche den Beruf, den ich wirklich lernen will. Mit Office komme ich zurecht, den Rest bringe ich mir bei. Ich spreche Deutsch und gut Englisch, dazu ein bisschen Italienisch. Bei meinem Nachnamen fragt früher oder später sowieso jeder danach.',
+    text: 'Seit dem Abschluss arbeite ich in Teilzeit bei FaceOff. Was ich lernen will, weiß ich inzwischen genau: Immobilienkaufmann. Mit Office komme ich zurecht, den Rest bringe ich mir bei. Ich spreche Deutsch und gut Englisch, dazu ein bisschen Italienisch. Bei meinem Nachnamen fragt früher oder später sowieso jeder danach.',
     hot: { at: [4.94, 0.92, -7.18], say: 'Alles auf einen Blick', act: 'facts' } },
   { id: 'terrasse', name: 'Terrasse', perch: [-0.64, 0.448, -13.0], yaw: 1.15, side: -1, cta: true,
-    title: 'Heute möchte ich aufschließen', where: 'Nevio Strozzi', when: 'ab sofort',
-    text: 'Mit 13 stand ich vor fremden Haustüren. Jetzt möchte ich sie für andere öffnen. Ich will lernen, wie man ein Haus bewertet, ein ehrliches Exposé schreibt und Menschen durch eine der größten Entscheidungen ihres Lebens begleitet. Auf Leute zugehen und zuhören kann ich schon. Den Rest lerne ich am liebsten bei Ihnen.',
+    title: 'Heute möchte ich aufschließen', where: 'Ausbildung zum Immobilienkaufmann', when: '',
+    text: 'Mit 13 stand ich vor fremden Haustüren. Jetzt möchte ich sie für andere öffnen, als Immobilienkaufmann. In der Ausbildung will ich lernen, wie man ein Haus bewertet, ein ehrliches Exposé schreibt und Menschen durch eine der größten Entscheidungen ihres Lebens begleitet. Auf Leute zugehen und zuhören kann ich schon. Den Rest lerne ich am liebsten bei Ihnen.',
     hot: { at: [-0.47, 0.52, -12.76], say: 'Schlüssel nehmen', act: 'contact' } },
 ];
 
-export const PERSON = { name: 'Nevio Strozzi', born: '18. Dezember 2008', street: 'Münsterblickstraße 2/2', city: '89231 Neu-Ulm', mail: 'nevio.strozzi1@gmail.com' };
+export const PERSON = { name: 'Nevio Strozzi', aim: 'Bewerbung um eine Ausbildung zum Immobilienkaufmann', born: '18. Dezember 2008', street: 'Münsterblickstraße 2/2', city: '89231 Neu-Ulm', mail: 'nevio.strozzi1@gmail.com' };
 
 export const FACTS = [
   ['Arbeit', [
