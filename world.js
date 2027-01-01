@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // Strict company browsers forbid WebAssembly: then the same decoder runs as plain JavaScript, a few seconds slower.
 async function decoder() { try { await WebAssembly.compile(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js'); await MeshoptDecoder.ready; return MeshoptDecoder; } catch { return (await import('./decoder-fallback.js')).MeshoptDecoder; } }
 
+const VERSION = new URL(import.meta.url).search; // stamped when published, so that old and new files never mix in a browser's memory
 export const U = { mix: { value: 0 }, time: { value: 0 } };
 
 // film-like curve: three's AgX with a little more contrast and colour
@@ -32,8 +33,8 @@ function housePatch(m, kind, info) {
 function glassPatch(m, strength) { m.transparent = true; m.depthWrite = false; m.opacity = 1; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float fres = pow( 1. - abs( dot( normalize( vViewPosition ), normal ) ), 3. ); diffuseColor.a = clamp( ' + strength + ' + fres * .55 + dot( outgoingLight, vec3( .1 ) ), 0., .8 );\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'glass' + strength; return m; }
 
 export async function loadWorld(renderer, progress) {
-  const list = await (await fetch('assets/manifest.json')).json(); const total = list.files.reduce((a, f) => a + f.size, 0); let done = 0;
-  const get = async f => { const r = await fetch('assets/' + f.name); if (!r.ok) throw new Error(f.name + ' ' + r.status); if (!r.body) { const b = await r.arrayBuffer(); done += f.size; progress(done / total); return b; }
+  const list = await (await fetch('assets/manifest.json' + VERSION)).json(); const total = list.files.reduce((a, f) => a + f.size, 0); let done = 0;
+  const get = async f => { const r = await fetch('assets/' + f.name + VERSION); if (!r.ok) throw new Error(f.name + ' ' + r.status); if (!r.body) { const b = await r.arrayBuffer(); done += f.size; progress(done / total); return b; }
     const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done: end, value } = await rd.read(); if (end) break; parts.push(value); n += value.length; done += value.length; progress(Math.min(1, done / total)); } const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out.buffer; };
   const data = Object.fromEntries(await Promise.all(list.files.map(async f => [f.name, await get(f)]))); const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const image = async (name, srgb, mip, channel = 0) => { const bmp = await createImageBitmap(new Blob([data[name]], { type: name.endsWith('webp') ? 'image/webp' : 'image/jpeg' }), { colorSpaceConversion: 'none' }); const t = new T.Texture(bmp); t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.channel = channel; t.generateMipmaps = mip; t.minFilter = mip ? T.LinearMipmapLinearFilter : T.LinearFilter; t.needsUpdate = true; return t; };
