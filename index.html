@@ -6,21 +6,22 @@
 <meta name="claude:search" content="Playable 3D house viewing that tells a CV: the visitor walks room by room with the arrow keys, a canary flies ahead and in each room a sheet of paper tells one part of the story. Detailed furnished house with garden, afternoon and evening light, small things to click in every room. Also: interactive resume, 3D house tour, virtual viewing.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%23ffc90e%22 d=%22M3 15 16 4l13 11v13H3z%22/%3E%3Cpath fill=%22%2316302d%22 d=%22M13 18h6v10h-6z%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=202701012111">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/","./content.js":"./content.js?v=202701012111","./world.js":"./world.js?v=202701012111","./bird.js":"./bird.js?v=202701012111","./panel.js":"./panel.js?v=202701012111","./decoder-fallback.js":"./decoder-fallback.js?v=202701012111"}}</script>
+<link rel="stylesheet" href="style.css?v=202701021006">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/","./content.js":"./content.js?v=202701021006","./world.js":"./world.js?v=202701021006","./bird.js":"./bird.js?v=202701021006","./panel.js":"./panel.js?v=202701021006","./decoder-fallback.js":"./decoder-fallback.js?v=202701021006"}}</script>
 </head><body class="loading">
 <canvas id="c" aria-hidden="true"></canvas><div id="veil"></div><div id="fade"></div><div id="flash"></div>
 <section id="hero"><h1>Nevio Strozzi</h1>
   <p><strong>Bewerbung um eine Ausbildung zum Immobilienkaufmann</strong>Baujahr 2008, Erstbezug, provisionsfrei.<br>Kommen Sie rein, ich zeige Ihnen alles.</p>
-  <button id="start" disabled><span>Das Haus wird aufgeschlossen</span><i></i></button></section>
+  <button id="start" disabled><span>Das Haus wird aufgeschlossen</span><i></i></button>
+  <p id="how"><span class="keys"><kbd>Enter</kbd> oder klicken.<br>So geht es auch von Zimmer zu Zimmer.</span><span class="taps">Drinnen wischen Sie von Zimmer zu Zimmer.</span></p></section>
 <div id="tools"><button id="look" aria-label="Zum Abend wechseln"><svg viewBox="0 0 24 24"><path class="sun" d="M12 7.5a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/><path class="moon" d="M20 14.500A8.300 8.300 0 0 1 9.500 4a8.300 8.300 0 1 0 10.500 10.500z"/></svg></button>
   <button id="plan" aria-pressed="false" aria-label="Grundriss"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h6M14 11h6M12 4v4M12 14v6"/></svg></button>
   <button id="short" aria-label="Kurz gefasst"><svg viewBox="0 0 24 24"><path d="M6 3.500h8.500L19 8v12.500H6zM14 3.500V8.500h5M9 12.500h7M9 16h7"/></svg></button></div>
 <button id="hot" hidden><i></i><svg viewBox="0 0 32 32"><path d="M12.500 15.500V6.300a2.200 2.200 0 0 1 4.400 0v7.200l6.300 1.300c1.700.35 2.700 1.700 2.500 3.400l-.8 5.800c-.3 2.200-1.800 3.500-4 3.500h-4.600c-1.500 0-2.700-.6-3.600-1.800l-4.900-6.400c-.8-1.100-.6-2.400.4-3.100.9-.7 2.100-.5 2.900.4z"/></svg><span></span></button>
 <div id="labels"></div>
-<nav aria-label="Rundgang"><button id="prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><ol id="dots"></ol><button id="next"><span></span><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></nav>
+<nav aria-label="Rundgang"><button id="prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><ol id="dots"></ol><button id="next"><span></span><kbd aria-hidden="true">Enter</kbd><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></nav>
 <button id="cta" hidden>Besichtigungstermin vereinbaren</button>
 <p id="say" role="status"></p><div id="reader" aria-live="polite"></div>
 <dialog id="sheet"><button class="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="facts"></div></dialog>
 <dialog id="contact"><button class="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2>Der Schlüssel gehört Ihnen.</h2><p>Schreiben Sie mir, wann es passt. Ich komme gern vorbei.</p><p class="mail"><a></a><button id="copy">E-Mail kopieren</button></p><address></address></dialog>
-<script type="module" src="app.js?v=202701012111"></script></body></html>
+<script type="module" src="app.js?v=202701021006"></script></body></html>

@@ -1,33 +1,41 @@
 // All words and positions of the tour. Positions are in metres: x right, y up, z towards the street.
+// keep: boxes [x0, y0, z0, x1, y1, z1] the visitor wants to see, the text looks for a place beside them.
 export const ROOMS = [
-  { id: 'aussen', name: 'Vor dem Haus', perch: [1.0, 0.985, 8.7], yaw: 0.55, hot: { at: [0.5, 1.15, 0.25], say: 'Eintreten', act: 'enter' } },
-  { id: 'flur', name: 'Flur', perch: [1.2, 0.99, -3.3], yaw: -0.42, side: -1,
+  { id: 'aussen', name: 'Vor dem Haus', perch: [1.0, 0.98, 8.7], yaw: 0.55, spot: .8, hot: { at: [0.5, 1.15, 0.25], say: 'Eintreten', act: 'enter' } },
+  { id: 'flur', name: 'Flur', perch: [1.2, 0.983, -3.3], yaw: -0.42, side: -1,
     title: 'Angefangen hat alles vor der Tür', where: 'Südwestpresse', when: '2022 bis 2023',
-    text: 'Mit 13 habe ich Zeitungen ausgetragen, fast zwei Jahre lang. Dabei lernt man eine Straße anders kennen als jeder, der nur durchfährt. Welches Gartentor klemmt. Welcher Hund nur so tut. Wer sich über ein kurzes Hallo freut. Ich stand damals vor sehr vielen Haustüren. Irgendwann wollte ich wissen, was dahinter ist.',
-    hot: { at: [1.38, 1.07, -1.75], say: 'Was ist da drin?', act: 'store' } },
-  { id: 'kueche', name: 'Küche', perch: [-3.2, 0.77, -1.12], yaw: 2.35, side: 1,
+    text: 'Mit 13 habe ich Zeitungen ausgetragen, fast zwei Jahre lang. Ich wusste, welches Gartentor klemmt und welcher Hund nur so tut. Nur hinter die Haustüren kam ich nie. Genau das möchte ich jetzt ändern.',
+    keep: [[-1.08, 1.11, -4.45, -0.63, 1.74, -4.42], [-0.3, 0.9, -4.45, 1, 1.9, -4.2]],
+    hot: { at: [1.45, 1.2, -2.05], say: 'Was ist da drin?', act: 'store' } },
+  { id: 'kueche', name: 'Küche', perch: [-3.2, 0.768, -1.12], yaw: 2.35, side: 1,
     title: 'Wenn alle gleichzeitig bestellen', where: 'Barfüßer, Service im Biergarten', when: '2023 bis 2024, 2026',
-    text: 'Ein warmer Abend, jeder Tisch besetzt, und alle haben Durst. Im Biergarten habe ich gelernt, dann ruhig zu bleiben. Man merkt sich Gesichter und Sonderwünsche. Man sieht schnell, wer plaudern möchte und wer einfach Hunger hat. Und wenn etwas schiefgeht, hilft nur eins: hingehen und es geradebiegen. 2026 bin ich gern noch einmal zurückgekommen.',
+    text: 'Ein warmer Abend, jeder Tisch besetzt, und alle haben Durst. Im Biergarten habe ich gelernt, dann ruhig zu bleiben und schnell zu sehen, wer plaudern möchte und wer einfach Hunger hat. Geht etwas schief, hilft nur eins: hingehen und geradebiegen.',
+    keep: [[-4.62, 0.05, -3.64, -4.12, 1.2, -2.84]],
     hot: { at: [-2.52, 0.86, -0.9], say: 'Klingeln', act: 'bell' } },
-  { id: 'vorrat', name: 'Vorrat', perch: [-1.83, 1.17, -4.16], yaw: -0.75, side: 1,
+  { id: 'vorrat', name: 'Vorrat', perch: [-1.84, 1.005, -4.2], yaw: -0.75, side: 1,
     title: 'Ein volles Regal verkauft von allein', where: 'Rewe, Ferienjob in Vollzeit', when: 'Sommer 2025',
-    text: 'Paletten auspacken, Regale füllen und zwischendurch zeigen, wo der Senf steht. Das klingt unspektakulär. Aber ein Regal, in dem alles an seinem Platz liegt, verkauft von allein. Ein halb leeres verkauft gar nichts. Seitdem fällt mir in jedem Raum sofort auf, was nicht stimmt.',
+    text: 'Paletten auspacken, Regale füllen und zwischendurch zeigen, wo der Senf steht. Klingt unspektakulär. Aber ein Regal, in dem alles an seinem Platz liegt, verkauft von allein. Ein halb leeres verkauft gar nichts. Seitdem sehe ich in jedem Raum sofort, was nicht stimmt.',
+    keep: [[-2.55, 1, -4.45, -2.1, 1.4, -4]],
     hot: { at: [-2.34, 1.28, -4.0], say: 'Bon drucken', act: 'receipt' } },
-  { id: 'wohnen', name: 'Wohnzimmer', perch: [-1.3, 0.4, -7.45], yaw: -0.95, side: -1,
+  { id: 'wohnen', name: 'Wohnzimmer', perch: [-1.28, 0.386, -7.5], yaw: -0.95, side: -1,
     title: 'Ein Sofa allein ist nur ein Sofa', where: 'Ikea, Praktikum in Marketing und Mediendesign', when: 'Juni 2025',
-    text: 'Stellt man eine Lampe dazu, legt ein Buch auf den Tisch und fotografiert das Ganze im richtigen Licht, will man sich sofort hinsetzen. Im Praktikum habe ich verstanden, was das mit Häusern zu tun hat: Niemand verliebt sich in Quadratmeter. Man verliebt sich in das Leben, das man sich darin vorstellt.',
+    text: 'Stellt man eine Lampe dazu, legt ein Buch auf den Tisch und fotografiert das Ganze im richtigen Licht, will man sich sofort hinsetzen. Mit Häusern ist es genauso: Niemand verliebt sich in Quadratmeter. Man verliebt sich in das Leben darin.',
+    keep: [[-1.95, 0.3, -7.9, -1.05, 0.95, -7.2], [-0.35, 1.3, -5.95, 0.05, 1.5, -5.55]],
     hot: { at: [-0.15, 1.42, -5.75], say: 'Foto machen', act: 'photo' } },
-  { id: 'training', name: 'Trainingsecke', perch: [-5.24, 0.625, -5.86], yaw: 1.9, side: -1,
+  { id: 'training', name: 'Trainingsecke', perch: [-5.24, 0.642, -5.85], yaw: 1.57, spot: .62, side: -1,
     title: 'Dranbleiben, auch nach dem zehnten Nein', where: 'Fitnessstudio und Sportverein', when: 'bis heute',
-    text: 'Im Training sieht man wochenlang keinen Unterschied und macht trotzdem weiter. Genau dann zahlt es sich aus. Im Verein kam dazu, dass man sich aufeinander verlässt, auch nach einer Niederlage. Ich glaube, beim Verkaufen ist es ähnlich: Auf viele Neins folgt irgendwann ein Ja. Aber nur, wenn man beim nächsten Anruf genauso freundlich ist.',
-    hot: { at: [-3.95, 0.2, -5.75], say: 'Anstoß', act: 'ball' } },
-  { id: 'buero', name: 'Büro', perch: [5.14, 0.885, -7.92], yaw: -2.0, side: 1,
+    text: 'Im Training sieht man wochenlang keinen Unterschied und macht trotzdem weiter. Beim Verkaufen stelle ich mir das ähnlich vor: Nach vielen Neins kommt ein Ja. Aber nur, wenn man beim nächsten Anruf genauso freundlich ist wie beim ersten.',
+    keep: [[-5.5, 1.15, -6.1, -5.44, 2.08, -5.4], [-5.5, 1.45, -5.27, -5.44, 2, -4.73]],
+    hot: { at: [-4.35, 0.2, -5.32], say: 'Anstoß', act: 'ball' } },
+  { id: 'buero', name: 'Büro', perch: [5.14, 0.878, -7.92], yaw: -2.0, side: 1,
     title: 'Abschluss in der Tasche, Blick nach vorn', where: 'Mittlere Reife, Christoph-Probst-Realschule Neu-Ulm', when: 'Juli 2026',
-    text: 'Seit dem Abschluss arbeite ich in Teilzeit bei FaceOff. Was ich lernen will, weiß ich inzwischen genau: Immobilienkaufmann. Mit Office komme ich zurecht, den Rest bringe ich mir bei. Ich spreche Deutsch und gut Englisch, dazu ein bisschen Italienisch. Bei meinem Nachnamen fragt früher oder später sowieso jeder danach.',
+    text: 'Seit dem Abschluss arbeite ich in Teilzeit bei FaceOff. Was ich lernen will, weiß ich genau: Immobilienkaufmann. Ich spreche Deutsch, gut Englisch und ein bisschen Italienisch. Bei meinem Nachnamen fragt sowieso jeder danach.',
+    keep: [[4.95, 0.75, -7.4, 5.2, 1, -7], [5.44, 1.4, -9.4, 5.5, 1.85, -8.8]],
     hot: { at: [4.94, 0.92, -7.18], say: 'Alles auf einen Blick', act: 'facts' } },
-  { id: 'terrasse', name: 'Terrasse', perch: [-0.64, 0.448, -13.0], yaw: 1.15, side: -1, cta: true,
+  { id: 'terrasse', name: 'Terrasse', perch: [-0.64, 0.445, -13.0], yaw: 1.15, side: -1, cta: true,
     title: 'Heute möchte ich aufschließen', where: 'Ausbildung zum Immobilienkaufmann', when: '',
-    text: 'Mit 13 stand ich vor fremden Haustüren. Jetzt möchte ich sie für andere öffnen, als Immobilienkaufmann. In der Ausbildung will ich lernen, wie man ein Haus bewertet, ein ehrliches Exposé schreibt und Menschen durch eine der größten Entscheidungen ihres Lebens begleitet. Auf Leute zugehen und zuhören kann ich schon. Den Rest lerne ich am liebsten bei Ihnen.',
+    text: 'Mit 13 stand ich vor fremden Haustüren, jetzt möchte ich sie für andere aufschließen. Auf Leute zugehen und zuhören kann ich schon. Wie man ein Haus bewertet und ein ehrliches Exposé schreibt, lerne ich am liebsten bei Ihnen.',
+    keep: [[-0.85, 0.3, -13.3, -0.1, 0.56, -12.6]],
     hot: { at: [-0.47, 0.52, -12.76], say: 'Schlüssel nehmen', act: 'contact' } },
 ];
 
@@ -50,6 +58,11 @@ export const FACTS = [
 ];
 
 export const RECEIPT = [['Ferienjob, Vollzeit', '1'], ['Regale gefüllt', 'alle'], ['Wo steht der Senf?', 'Gang 3'], ['Gute Laune', 'gratis']];
+
+export const ORDER = [['4', 'Helles'], ['2', 'Spezi'], ['1', 'Radler'], ['3', 'Maultaschen'], ['1', 'ehrliches Lächeln']];
+
+// Furniture the football bounces off: [x0, x1, z0, z1, height]
+export const SOLID = [[-2.93, -.17, -9.45, -8.42, .72], [-2.25, -1.05, -7.86, -7.24, .39], [-4.35, -3.1, -8.98, -7.77, .8], [-1.75, .25, -5.03, -4.56, .55], [-5.45, -5.05, -5.95, -4.75, .66], [-5.08, -4.57, -6.42, -6.13, .24], [-.42, .2, -6.0, -5.45, 1.45], [1.02, 1.44, -9.55, -8.4, 1.6], [.2, 1.0, -9.75, -8.98, .9], [-4.62, -4.28, -9.52, -9.18, 1.8]];
 
 // Camera stops and the points in between. Every path runs through the middle of the open doorway.
 export const STOPS = [
